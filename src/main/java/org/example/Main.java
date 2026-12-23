@@ -33,8 +33,8 @@ public class Main {
             count++;
         }
 
-        System.out.println("використано пазлів: " + count);
-        System.out.println("довжина: " + result.length());
+        System.out.println("puzzles used: " + count);
+        System.out.println("total length: " + result.length());
         System.out.println(result);
     }
 }
