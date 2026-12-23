@@ -1,17 +1,40 @@
 package org.example;
 
 import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.util.List;
+import java.nio.file.*;
+import java.util.*;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
     public static void main(String[] args) throws IOException {
-        List<String> parts = Files.readAllLines(Path.of("source.txt"));
+        List<String> parts = new ArrayList<>(Files.readAllLines(Path.of("source.txt")));
 
-        System.out.println("всього строчек: " + parts.size());
-        System.out.println(parts);
+        String current = parts.remove(0);
+        StringBuilder result = new StringBuilder(current);
+        int count = 1;
+
+        while (true) {
+            String end = current.substring(current.length() - 2);
+            String next = null;
+
+            for (String part : parts) {
+                if (part.startsWith(end)) {
+                    next = part;
+                    break;
+                }
+            }
+
+            if (next == null) {
+                break;
+            }
+
+            parts.remove(next);
+            result.append(next.substring(2));
+            current = next;
+            count++;
+        }
+
+        System.out.println("використано пазлів: " + count);
+        System.out.println("довжина: " + result.length());
+        System.out.println(result);
     }
 }
