@@ -6,35 +6,46 @@ import java.util.*;
 
 public class Main {
     public static void main(String[] args) throws IOException {
-        List<String> parts = new ArrayList<>(Files.readAllLines(Path.of("source.txt")));
+        List<String> all = Files.readAllLines(Path.of("source.txt"));
 
-        String current = parts.remove(0);
-        StringBuilder result = new StringBuilder(current);
-        int count = 1;
+        String best = "";
+        int bestCount = 0;
 
-        while (true) {
-            String end = current.substring(current.length() - 2);
-            String next = null;
+        for (int i = 0; i < all.size(); i++) {
+            List<String> parts = new ArrayList<>(all);
+            String current = parts.remove(i);
+            StringBuilder result = new StringBuilder(current);
+            int count = 1;
 
-            for (String part : parts) {
-                if (part.startsWith(end)) {
-                    next = part;
+            while (true) {
+                String end = current.substring(current.length() - 2);
+                String next = null;
+
+                for (String part : parts) {
+                    if (part.startsWith(end)) {
+                        next = part;
+                        break;
+                    }
+                }
+
+                if (next == null) {
                     break;
                 }
+
+                parts.remove(next);
+                result.append(next.substring(2));
+                current = next;
+                count++;
             }
 
-            if (next == null) {
-                break;
+            if (result.length() > best.length()) {
+                best = result.toString();
+                bestCount = count;
             }
-
-            parts.remove(next);
-            result.append(next.substring(2));
-            current = next;
-            count++;
         }
 
-        System.out.println("puzzles used: " + count);
-        System.out.println("total length: " + result.length());
-        System.out.println(result);
+        System.out.println("puzzles used: " + bestCount);
+        System.out.println("total length: " + best.length());
+        System.out.println(best);
     }
 }
