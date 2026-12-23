@@ -4,47 +4,34 @@ Java solution for the "longest one-line digit puzzle" task.
 
 ## Task
 
-There is a set of digit fragments. Two fragments can be joined if the last two digits
-of the first are equal to the first two digits of the second. The shared digits are
-written once. Each fragment can be used only once. The goal is to build the longest
-possible sequence.
+Two fragments can be joined if the last two digits of one match the first two digits
+of the next. The matching digits are written once. Each fragment is used only once.
 
 ```
 248460 + 608017 + 177092 = 24846080177092
 ```
 
-## Approach
+## Method
 
-The fragments form a directed graph:
-
-- vertices are two-digit numbers (`00`-`99`);
-- each fragment is an edge from its first two digits to its last two digits.
-
-The task becomes a search for the longest path that uses each edge at most once.
-
-It is solved with recursive depth-first search and backtracking, starting from every
-fragment in turn. The program tries all possible chains, so if it finishes, the result
-is the longest one. The number of chains grows exponentially, so for large inputs
-the full search may not finish in reasonable time.
-
-## History
-
-| Version | Result |
-|---|---|
-| Greedy, first matching fragment | 8 fragments |
-| Depth-first search with backtracking | 67 fragments, length 270 |
+Fragments are edges of a directed graph, two-digit numbers are vertices.
+The program searches for the longest path with depth-first search and backtracking.
 
 ## Run
 
-You need only a free JDK, version 16 or newer (for example
-[Eclipse Temurin](https://adoptium.net/)). No third-party libraries are used.
-
-Put a file named `source.txt` (one fragment per line, digits only) in the project root,
-then run from the project root:
+You need JDK 16 or newer. From the project root:
 
 ```bash
 javac -encoding UTF-8 -d out src/main/java/org/example/Main.java
-java -cp out org.example.Main
+java -cp out org.example.Main source.txt
 ```
 
-To solve another set, replace the contents of `source.txt`.
+The file must contain one fragment per line, digits only, at least two digits.
+You can pass any other file name instead of `source.txt`.
+
+## Output
+
+Each new best result is printed during the search, so you can stop the program
+at any time. The result is guaranteed to be the longest only if the program
+finishes by itself. On large inputs this may take too long.
+
+Best result found on the task file: 67 fragments, length 270.
