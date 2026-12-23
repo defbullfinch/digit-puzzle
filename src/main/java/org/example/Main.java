@@ -28,6 +28,7 @@ public class Main {
         for (int i = 0; i < parts.size(); i++) {
             dfs(i);
         }
+        System.out.println("\n--------------the best result--------------------");
         System.out.println("puzzles used: " + bestCount);
         System.out.println("length: " + best.length());
         System.out.println(best);
@@ -44,6 +45,8 @@ public class Main {
         if (current.length() > best.length()) {
             bestCount = count;
             best = current.toString();
+            System.out.println("puzzles used: " + bestCount + ", length: " + best.length());
+            System.out.println(best);
         }
             String end = part.substring(part.length() - 2);
             for (int next : byStart.getOrDefault(end, List.of())) {
