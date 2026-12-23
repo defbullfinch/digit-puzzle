@@ -5,47 +5,45 @@ import java.nio.file.*;
 import java.util.*;
 
 public class Main {
+    static List<String> parts;
+    static boolean[] used;
+    static StringBuilder current = new StringBuilder();
+    static String best = "";
+
     public static void main(String[] args) throws IOException {
-        List<String> all = Files.readAllLines(Path.of("source.txt"));
+        parts = Files.readAllLines(Path.of("source.txt"));
+        used = new boolean[parts.size()];
 
-        String best = "";
-        int bestCount = 0;
+        for (int i = 0; i < parts.size(); i++) {
+            search(i, 1);
+        }
 
-        for (int i = 0; i < all.size(); i++) {
-            List<String> parts = new ArrayList<>(all);
-            String current = parts.remove(i);
-            StringBuilder result = new StringBuilder(current);
-            int count = 1;
+        System.out.println("length: " + best.length());
+        System.out.println(best);
+    }
 
-            while (true) {
-                String end = current.substring(current.length() - 2);
-                String next = null;
+    static void search(int i, int count) {
+        String part = parts.get(i);
+        int oldLength = current.length();
 
-                for (String part : parts) {
-                    if (part.startsWith(end)) {
-                        next = part;
-                        break;
-                    }
-                }
+        used[i] = true;
+        current.append(oldLength == 0 ? part : part.substring(2));
 
-                if (next == null) {
-                    break;
-                }
+        if (current.length() > best.length()) {
+            best = current.toString();
+            System.out.println("puzzles used: " + count + ", total length: " + best.length());
+            System.out.println(best);
+        }
 
-                parts.remove(next);
-                result.append(next.substring(2));
-                current = next;
-                count++;
-            }
+        String end = part.substring(part.length() - 2);
 
-            if (result.length() > best.length()) {
-                best = result.toString();
-                bestCount = count;
+        for (int j = 0; j < parts.size(); j++) {
+            if (!used[j] && parts.get(j).startsWith(end)) {
+                search(j, count + 1);
             }
         }
 
-        System.out.println("puzzles used: " + bestCount);
-        System.out.println("total length: " + best.length());
-        System.out.println(best);
+        current.setLength(oldLength);
+        used[i] = false;
     }
 }
